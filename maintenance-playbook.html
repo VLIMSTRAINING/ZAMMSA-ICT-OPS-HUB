@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maintenance Playbook — ZAMMSA ICT Operations Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#142539; --navy-deep:#0c1a29; --teal:#0f6e56; --teal-light:#e1f5ee;
+    --crimson:#7b1c3e; --crimson-light:#fbeaf0; --paper:#faf8f3; --paper-dim:#f1ede3;
+    --ink:#1c1c1a; --ink-soft:#52524c; --line:#dcd6c6; --gold:#b9893f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;}
+  a{color:var(--teal);}
+  .wrap{max-width:980px;margin:0 auto;padding:0 32px;}
+  header.hero{background:linear-gradient(180deg,var(--navy-deep) 0%, var(--navy) 100%);color:#f4f1e8;padding:48px 0 36px;border-bottom:4px solid var(--gold);}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9c896;margin-bottom:14px;}
+  a.back{color:#cfc9b8;font-size:13px;}
+  h1.title{font-family:'EB Garamond',serif;font-weight:600;font-size:36px;margin-top:10px;}
+  .hero p.lede{margin-top:12px;max-width:640px;font-size:15.5px;color:#d6d3c6;}
+
+  nav.tabs{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:10;}
+  nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;padding:0 32px;}
+  nav.tabs button{font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;background:none;border:none;padding:16px 14px;color:var(--ink-soft);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+  nav.tabs button.active{color:var(--teal);border-bottom-color:var(--teal);}
+
+  section.panel{padding:40px 0;display:none;}
+  section.panel.active{display:block;}
+  h2.section-title{font-family:'EB Garamond',serif;font-size:26px;font-weight:600;color:var(--navy);margin-bottom:6px;}
+  p.section-sub{color:var(--ink-soft);margin-bottom:22px;font-size:14.5px;max-width:680px;}
+
+  .progress{background:var(--paper-dim);border:1px solid var(--line);border-radius:6px;padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:13.5px;}
+  .progress .bar{flex:1;height:8px;background:#e6e1d2;border-radius:4px;overflow:hidden;}
+  .progress .fill{height:100%;background:var(--teal);width:0%;transition:width .25s;}
+  .progress .count{font-family:'JetBrains Mono',monospace;color:var(--navy);font-weight:600;}
+  .reset{background:none;border:1px solid var(--line);border-radius:4px;padding:5px 10px;font-size:12px;color:var(--ink-soft);cursor:pointer;}
+
+  .check-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px;align-items:flex-start;}
+  .check-card input{margin-top:4px;width:18px;height:18px;accent-color:var(--teal);flex-shrink:0;}
+  .check-card .body{flex:1;}
+  .check-card .task{font-weight:600;font-size:14.5px;color:var(--navy);}
+  .check-card.checked .task{text-decoration:line-through;color:var(--ink-soft);}
+  .check-card .meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:5px;font-size:12.5px;color:var(--ink-soft);}
+  .check-card .meta span b{color:var(--ink);font-weight:600;}
+  .badge{font-family:'JetBrains Mono',monospace;font-size:10.5px;text-transform:uppercase;background:var(--teal-light);color:var(--teal);padding:2px 7px;border-radius:3px;}
+
+  table.thr{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px;}
+  table.thr th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-weight:600;}
+  table.thr td{padding:9px 12px;border-bottom:1px solid var(--line);}
+  table.thr tr:nth-child(even) td{background:#f5f3ec;}
+  td.warn{color:var(--gold);font-weight:600;}
+  td.crit{color:var(--crimson);font-weight:600;}
+
+  .note{background:var(--crimson-light);border-left:3px solid var(--crimson);padding:12px 16px;border-radius:4px;font-size:13.5px;color:var(--ink);margin-top:18px;}
+  .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:8px;}
+  .mini{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;border-top:3px solid var(--gold);}
+  .mini h4{font-family:'EB Garamond',serif;color:var(--navy);font-size:18px;margin-bottom:6px;}
+  .mini p{font-size:13.5px;color:var(--ink-soft);}
+
+  footer{background:var(--navy-deep);color:#aba692;padding:30px 0;font-size:13px;margin-top:20px;}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html">&larr; Back to ICT Operations Hub</a>
+    <div class="eyebrow" style="margin-top:14px;">Proactive Maintenance Playbook</div>
+    <h1 class="title">Daily, Weekly &amp; Monthly Health Checks</h1>
+    <p class="lede">Tap a checklist item to mark it complete. Progress is saved on this device for the current session so a technician can work through a shift without losing their place.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <button class="tab-btn active" data-tab="daily">Daily</button>
+    <button class="tab-btn" data-tab="weekly">Weekly</button>
+    <button class="tab-btn" data-tab="monthly">Monthly / Quarterly</button>
+    <button class="tab-btn" data-tab="monitoring">Monitoring Thresholds</button>
+    <button class="tab-btn" data-tab="patch">Patch Cadence</button>
+    <button class="tab-btn" data-tab="capacity">Capacity &amp; Backup</button>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<section class="panel active" id="daily">
+  <h2 class="section-title">5.1 Daily Checklist</h2>
+  <p class="section-sub">Run before tickets start arriving each morning.</p>
+  <div class="progress"><span class="count" data-count="daily">0 / 7</span><div class="bar"><div class="fill" data-fill="daily"></div></div><button class="reset" data-reset="daily">Reset</button></div>
+  <div data-list="daily"></div>
+</section>
+
+<section class="panel" id="weekly">
+  <h2 class="section-title">5.2 Weekly Checklist</h2>
+  <p class="section-sub">Run once per week, ideally the same day each week.</p>
+  <div class="progress"><span class="count" data-count="weekly">0 / 7</span><div class="bar"><div class="fill" data-fill="weekly"></div></div><button class="reset" data-reset="weekly">Reset</button></div>
+  <div data-list="weekly"></div>
+</section>
+
+<section class="panel" id="monthly">
+  <h2 class="section-title">5.3 Monthly / Quarterly Checklist</h2>
+  <p class="section-sub">Roll up into the monthly ICT operations review.</p>
+  <div class="progress"><span class="count" data-count="monthly">0 / 7</span><div class="bar"><div class="fill" data-fill="monthly"></div></div><button class="reset" data-reset="monthly">Reset</button></div>
+  <div data-list="monthly"></div>
+</section>
+
+<section class="panel" id="monitoring">
+  <h2 class="section-title">5.4 Monitoring &amp; Alerting Thresholds</h2>
+  <p class="section-sub">Set alerts at Warning level so staff can act before Critical is reached.</p>
+  <table class="thr">
+    <tr><th>Metric</th><th>Warning</th><th>Critical</th><th>Recommended Action</th></tr>
+    <tr><td>CPU utilization (sustained)</td><td class="warn">&gt; 75% / 15 min</td><td class="crit">&gt; 90% / 10 min</td><td>Identify top process; restart/scale if needed</td></tr>
+    <tr><td>RAM utilization</td><td class="warn">&gt; 80%</td><td class="crit">&gt; 95%</td><td>Check for memory leaks; restart affected service</td></tr>
+    <tr><td>Disk free space</td><td class="warn">&lt; 20%</td><td class="crit">&lt; 10%</td><td>Clear logs/temp files; plan storage expansion</td></tr>
+    <tr><td>AD replication latency</td><td class="warn">&gt; 1 hr delay</td><td class="crit">&gt; 4 hr / errors</td><td>Run dcdiag; check network/DNS between DCs</td></tr>
+    <tr><td>Backup job status</td><td class="warn">Completed with warnings</td><td class="crit">Failed / missed</td><td>Re-run job; investigate and escalate same day</td></tr>
+    <tr><td>UniFi AP status</td><td class="warn">Intermittent drops</td><td class="crit">Offline</td><td>Power-cycle AP; check switch port and PoE</td></tr>
+    <tr><td>Failed login attempts (per account)</td><td class="warn">&gt; 5 / 10 min</td><td class="crit">&gt; 10 / 10 min</td><td>Lock account; investigate possible brute force</td></tr>
+    <tr><td>SLA response time</td><td class="warn">Within 80% of SLA window</td><td class="crit">SLA breached</td><td>Escalate ticket immediately; notify supervisor</td></tr>
+  </table>
+</section>
+
+<section class="panel" id="patch">
+  <h2 class="section-title">5.5 Patch Management Cadence</h2>
+  <table class="thr">
+    <tr><th>Patch Tier</th><th>Frequency</th><th>Maintenance Window</th><th>Approval</th></tr>
+    <tr><td>Critical security patches</td><td>Within 72 hours of release</td><td>Emergency window, off-peak</td><td>ICT Supervisor (expedited)</td></tr>
+    <tr><td>Standard OS/application updates</td><td>Monthly (Patch Tuesday + 1 week)</td><td>Scheduled monthly window</td><td>ICT Supervisor</td></tr>
+    <tr><td>Firmware (network devices, UniFi, server BIOS)</td><td>Quarterly, or on vendor advisory</td><td>Scheduled quarterly window</td><td>ICT Supervisor</td></tr>
+    <tr><td>Pilot rollout before full deployment</td><td>1&ndash;3 days ahead of full rollout</td><td>N/A</td><td>Server Admin</td></tr>
+  </table>
+  <div class="note">Always patch a small pilot group first, confirm services restart cleanly, then roll out to remaining systems. Keep a rollback plan ready for every patch window.</div>
+</section>
+
+<section class="panel" id="capacity">
+  <h2 class="section-title">5.6 &ndash; 5.7 Capacity Planning &amp; Backup Verification</h2>
+  <div class="cards2">
+    <div class="mini"><h4>Track Monthly</h4><p>Storage, mailbox size, user/device counts, and bandwidth &mdash; same template every month.</p></div>
+    <div class="mini"><h4>90-Day Flag</h4><p>Any resource trending toward exhaustion within 90 days gets flagged for budget/procurement action.</p></div>
+    <div class="mini"><h4>Quarterly Review</h4><p>Review growth trends with the ICT Supervisor; feed into the annual ICT budget cycle.</p></div>
+    <div class="mini"><h4>Backup: Daily</h4><p>Confirm the backup job completed successfully.</p></div>
+    <div class="mini"><h4>Backup: Weekly</h4><p>Restore a single sample file to confirm integrity.</p></div>
+    <div class="mini"><h4>Backup: Quarterly</h4><p>Full disaster-recovery restore test to a non-production environment, checked against RPO/RTO targets.</p></div>
+  </div>
+</section>
+
+</div>
+
+<footer><div class="wrap">ZAMMSA ICT Operations Hub &middot; Maintenance Playbook &middot; <a href="index.html" style="color:#d9c896;">Back to Hub</a></div></footer>
+
+<script>
+const DATA = {
+  daily: [
+    ["Review overnight Event Viewer errors/warnings","All servers","Event Viewer → System & Application logs","Server Admin"],
+    ["Confirm last night's backup completed successfully","Backup software","Backup job status / log","Server Admin"],
+    ["Check domain controller replication status","Active Directory","repadmin /replsummary","Server Admin"],
+    ["Spot-check CPU, RAM, disk usage on key servers","All servers","Task Manager / Server Manager","Server Admin"],
+    ["Confirm all UniFi Access Points are online","Network","UniFi Controller dashboard","Network Tech"],
+    ["Review open P1/P2 tickets for SLA risk","Ticketing system","Dashboard / report view","Helpdesk Lead"],
+    ["Confirm antivirus/endpoint protection is reporting in","Endpoint protection console","Console dashboard","Server Admin"],
+  ],
+  weekly: [
+    ["Run a full AD replication diagnostic","Active Directory","dcdiag /testreplication","Server Admin"],
+    ["Perform a sample backup restore test","Backup software","Restore one file to a test folder","Server Admin"],
+    ["Review disk space trend on all servers","All servers","Server Manager / monitoring tool","Server Admin"],
+    ["Review SharePoint permissions for oversharing","SharePoint / M365","Site sharing report","User Support"],
+    ["Review ticket volume and recurring issue categories","Ticketing system","Weekly report","Helpdesk Lead"],
+    ["Check UniFi AP signal strength and channel utilization","Network","UniFi Controller","Network Tech"],
+    ["Verify scheduled patch downloads are current","WSUS / patch tool","Patch console","Server Admin"],
+  ],
+  monthly: [
+    ["Full patch cycle","Monthly","Patch console + change log","Server Admin"],
+    ["Capacity review: storage, mailbox, bandwidth trends","Monthly","Trend report","ICT Supervisor"],
+    ["Review and update escalation matrix & on-call roster","Monthly","SOP document","ICT Supervisor"],
+    ["Disaster recovery test (restore to test environment)","Quarterly","DR runbook","Server Admin"],
+    ["Review user accounts: disable stale/leaver accounts","Monthly","ADUC export vs. HR list","Server Admin"],
+    ["Audit Group Policy Objects for drift or duplication","Quarterly","GPMC review","Server Admin"],
+    ["Review and refresh knowledge base / SOP articles","Quarterly","Knowledge base","Helpdesk Lead"],
+  ]
+};
+
+function render(key){
+  const container = document.querySelector(`[data-list="${key}"]`);
+  container.innerHTML = "";
+  DATA[key].forEach((item, i) => {
+    const id = `${key}-${i}`;
+    const div = document.createElement("div");
+    div.className = "check-card";
+    div.innerHTML = `
+      <input type="checkbox" id="${id}">
+      <div class="body">
+        <div class="task">${item[0]}</div>
+        <div class="meta">
+          <span class="badge">${item[1]}</span>
+          <span><b>Check:</b> ${item[2]}</span>
+          <span><b>Owner:</b> ${item[3]}</span>
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+  attachHandlers(key);
+  updateProgress(key);
+}
+
+function attachHandlers(key){
+  document.querySelectorAll(`[data-list="${key}"] input[type=checkbox]`).forEach(cb => {
+    const saved = sessionStorage.getItem(cb.id);
+    if(saved === "1"){ cb.checked = true; cb.closest(".check-card").classList.add("checked"); }
+    cb.addEventListener("change", () => {
+      sessionStorage.setItem(cb.id, cb.checked ? "1" : "0");
+      cb.closest(".check-card").classList.toggle("checked", cb.checked);
+      updateProgress(key);
+    });
+  });
+}
+
+function updateProgress(key){
+  const boxes = document.querySelectorAll(`[data-list="${key}"] input[type=checkbox]`);
+  const done = Array.from(boxes).filter(b => b.checked).length;
+  document.querySelector(`[data-count="${key}"]`).textContent = `${done} / ${boxes.length}`;
+  document.querySelector(`[data-fill="${key}"]`).style.width = `${boxes.length ? (done/boxes.length*100) : 0}%`;
+}
+
+document.querySelectorAll("[data-reset]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const key = btn.getAttribute("data-reset");
+    document.querySelectorAll(`[data-list="${key}"] input[type=checkbox]`).forEach(cb => {
+      cb.checked = false; sessionStorage.setItem(cb.id, "0");
+      cb.closest(".check-card").classList.remove("checked");
+    });
+    updateProgress(key);
+  });
+});
+
+["daily","weekly","monthly"].forEach(render);
+
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+</script>
+
+</body>
+</html>
