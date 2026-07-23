@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZAMMSA ICT Operations Hub — Training &amp; Proactive Maintenance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#142539;--navy-deep:#0c1a29;--teal:#0f6e56;--teal-light:#e1f5ee;
+    --crimson:#7b1c3e;--crimson-light:#fbeaf0;--paper:#faf8f3;--paper-dim:#f1ede3;
+    --ink:#1c1c1a;--ink-soft:#52524c;--line:#dcd6c6;--gold:#b9893f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;}
+  a{color:var(--teal);text-decoration:none;}a:hover{text-decoration:underline;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 32px;}
+  header.hero{background:linear-gradient(180deg,var(--navy-deep) 0%,var(--navy) 100%);color:#f4f1e8;padding:72px 0 56px;border-bottom:4px solid var(--gold);}
+  .eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9c896;margin-bottom:18px;}
+  h1.title{font-family:'EB Garamond',serif;font-weight:600;font-size:46px;line-height:1.12;max-width:760px;}
+  .hero p.lede{margin-top:18px;max-width:640px;font-size:17px;color:#d6d3c6;}
+  .hero-stats{display:flex;gap:36px;margin-top:36px;flex-wrap:wrap;}
+  .hero-stat .num{font-family:'EB Garamond',serif;font-size:30px;font-weight:600;color:#f4f1e8;}
+  .hero-stat .label{font-size:12px;color:#b6b2a3;text-transform:uppercase;letter-spacing:.08em;}
+  nav.subnav{background:var(--navy-deep);}
+  nav.subnav .wrap{display:flex;gap:28px;padding:14px 32px;font-size:13px;}
+  nav.subnav a{color:#cfc9b8;font-weight:500;}nav.subnav a:hover{color:#fff;text-decoration:none;}
+  section{padding:56px 0;}
+  section.dim{background:var(--paper-dim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  h2.section-title{font-family:'EB Garamond',serif;font-size:30px;font-weight:600;color:var(--navy);margin-bottom:8px;}
+  p.section-sub{color:var(--ink-soft);max-width:680px;margin-bottom:32px;}
+  .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px;}
+  .card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:24px;border-top:3px solid var(--teal);}
+  .card.crimson{border-top-color:var(--crimson);}.card.gold{border-top-color:var(--gold);}
+  .card h3{font-family:'EB Garamond',serif;font-size:21px;color:var(--navy);margin-bottom:8px;}
+  .card p{color:var(--ink-soft);font-size:14.5px;}
+  .card .tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.06em;background:var(--teal-light);color:var(--teal);padding:3px 8px;border-radius:3px;margin-bottom:10px;}
+  .card.crimson .tag{background:var(--crimson-light);color:var(--crimson);}
+  .module-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+  .module{background:#fff;border:1px solid var(--line);border-radius:6px;padding:16px 18px;}
+  .module .num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--gold);font-weight:600;}
+  .module h4{font-family:'Inter',sans-serif;font-size:15px;font-weight:600;color:var(--navy);margin-top:4px;}
+  .module.new{border-left:4px solid var(--crimson);}.module.new .num{color:var(--crimson);}
+  .download-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;padding:12px 22px;border-radius:5px;font-weight:600;font-size:14px;}
+  .btn:hover{background:#0c5a45;text-decoration:none;}.btn.outline{background:transparent;color:var(--navy);border:1.5px solid var(--navy);}
+  .btn.outline:hover{background:var(--navy);color:#fff;}.btn.crimson{background:var(--crimson);}.btn.crimson:hover{background:#5e1530;}
+  table.thr{width:100%;border-collapse:collapse;margin-top:10px;font-size:13.5px;}
+  table.thr th{background:var(--navy);color:#fff;text-align:left;padding:9px 12px;font-weight:600;}
+  table.thr td{padding:9px 12px;border-bottom:1px solid var(--line);}
+  table.thr tr:nth-child(even) td{background:#f5f3ec;}
+  footer{background:var(--navy-deep);color:#aba692;padding:36px 0;font-size:13px;}
+  footer a{color:#d9c896;}footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+  .pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:24px;}
+  .pillar{text-align:center;padding:20px 12px;}
+  .pillar .icon{width:46px;height:46px;border-radius:50%;background:var(--teal-light);color:var(--teal);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;font-family:'EB Garamond',serif;font-size:22px;font-weight:600;}
+  .pillar h4{font-size:14.5px;color:var(--navy);margin-bottom:4px;}.pillar p{font-size:13px;color:var(--ink-soft);}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">ZAMMSA &middot; ICT Operations &middot; GHSC-PSM / Chemonics</div>
+    <h1 class="title">ICT Operations &amp; Proactive Maintenance Knowledge Hub</h1>
+    <p class="lede">Training curriculum, practical labs, and a preventive maintenance playbook so ZAMMSA's ICT team can keep servers and systems healthy &mdash; and catch problems before they become tickets.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">3</div><div class="label">Training Days</div></div>
+      <div class="hero-stat"><div class="num">14</div><div class="label">Curriculum Modules</div></div>
+      <div class="hero-stat"><div class="num">15</div><div class="label">Practical Labs</div></div>
+      <div class="hero-stat"><div class="num">7</div><div class="label">Maintenance Checklists &amp; Tables</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="subnav">
+  <div class="wrap">
+    <a href="#overview">Overview</a>
+    <a href="#curriculum">Curriculum</a>
+    <a href="#maintenance">Proactive Maintenance</a>
+    <a href="maintenance-playbook.html">Maintenance Playbook &rarr;</a>
+    <a href="#downloads">Downloads</a>
+  </div>
+</nav>
+
+<section id="overview">
+  <div class="wrap">
+    <h2 class="section-title">Program Overview</h2>
+    <p class="section-sub">Three pillars combined into a single program: support skills your helpdesk uses every day, infrastructure skills your server admins rely on, and a new preventive maintenance discipline that shifts the team from reactive to proactive.</p>
+    <div class="pillars">
+      <div class="pillar"><div class="icon">1</div><h4>Helpdesk &amp; User Support</h4><p>Ticketing, SLAs, Active Directory, SharePoint &amp; M365 support.</p></div>
+      <div class="pillar"><div class="icon">2</div><h4>Server &amp; Infrastructure</h4><p>AD replication, backups, networking, UniFi APs, server health.</p></div>
+      <div class="pillar"><div class="icon">3</div><h4>Proactive Maintenance <span style="color:var(--crimson)">NEW</span></h4><p>Daily/weekly/monthly checklists, monitoring thresholds, patch cadence, capacity planning.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dim" id="curriculum">
+  <div class="wrap">
+    <h2 class="section-title">Curriculum Modules</h2>
+    <p class="section-sub">14 modules across 3 training days. Modules in crimson are new in this edition.</p>
+    <div class="module-list">
+      <div class="module"><div class="num">01</div><h4>Introduction to IT Operations</h4></div>
+      <div class="module"><div class="num">02</div><h4>Helpdesk &amp; User Support Fundamentals</h4></div>
+      <div class="module"><div class="num">03</div><h4>Ticketing System Administration</h4></div>
+      <div class="module"><div class="num">04</div><h4>Active Directory &amp; User Management</h4></div>
+      <div class="module"><div class="num">05</div><h4>SharePoint &amp; Microsoft 365 Support</h4></div>
+      <div class="module"><div class="num">06</div><h4>Server Administration Basics</h4></div>
+      <div class="module"><div class="num">07</div><h4>Backup &amp; Recovery</h4></div>
+      <div class="module"><div class="num">08</div><h4>Network Fundamentals</h4></div>
+      <div class="module"><div class="num">09</div><h4>Security Awareness</h4></div>
+      <div class="module new"><div class="num">10 · NEW</div><h4>Preventive Maintenance Fundamentals</h4></div>
+      <div class="module new"><div class="num">11 · NEW</div><h4>Monitoring &amp; Alerting</h4></div>
+      <div class="module new"><div class="num">12 · NEW</div><h4>Patch Management &amp; Endpoint Protection</h4></div>
+      <div class="module new"><div class="num">13 · NEW</div><h4>Capacity Planning &amp; Postmortems</h4></div>
+      <div class="module"><div class="num">14</div><h4>Reporting &amp; Documentation</h4></div>
+    </div>
+  </div>
+</section>
+
+<section id="maintenance">
+  <div class="wrap">
+    <h2 class="section-title">Proactive Maintenance, At a Glance</h2>
+    <p class="section-sub">A preview of the monitoring thresholds used across the program. Full daily/weekly/monthly checklists, patch cadence, and capacity planning guidance are in the interactive playbook.</p>
+    <table class="thr">
+      <tr><th>Metric</th><th>Warning</th><th>Critical</th><th>Action</th></tr>
+      <tr><td>CPU utilization</td><td>&gt; 75% / 15 min</td><td>&gt; 90% / 10 min</td><td>Identify top process; restart/scale</td></tr>
+      <tr><td>Disk free space</td><td>&lt; 20%</td><td>&lt; 10%</td><td>Clear space; plan expansion</td></tr>
+      <tr><td>AD replication latency</td><td>&gt; 1 hr delay</td><td>&gt; 4 hr / errors</td><td>Run dcdiag; check network/DNS</td></tr>
+      <tr><td>Backup job status</td><td>Completed with warnings</td><td>Failed / missed</td><td>Re-run &amp; escalate same day</td></tr>
+    </table>
+    <div class="download-row">
+      <a class="btn crimson" href="maintenance-playbook.html">Open the Maintenance Playbook &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="dim" id="downloads">
+  <div class="wrap">
+    <h2 class="section-title">Downloads</h2>
+    <p class="section-sub">The complete training package: curriculum, lab handbook, maintenance program, and assessments.</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="tag">Word</span>
+        <h3>Training Package (.docx)</h3>
+        <p>Editable version for adapting sessions, labs, and checklists to ZAMMSA's environment.</p>
+        <div class="download-row"><a class="btn" href="assets/ZAMMSA_ICT_Operations_Training_Package.docx">Download .docx</a></div>
+      </div>
+      <div class="card crimson">
+        <span class="tag">PDF</span>
+        <h3>Training Package (.pdf)</h3>
+        <p>Print-ready version for distribution to trainers and participants.</p>
+        <div class="download-row"><a class="btn crimson" href="assets/ZAMMSA_ICT_Operations_Training_Package.pdf">Download .pdf</a></div>
+      </div>
+      <div class="card gold">
+        <span class="tag" style="background:#f6ecd9;color:var(--gold);">Web</span>
+        <h3>Maintenance Playbook</h3>
+        <p>Interactive checklists, thresholds, and cadences &mdash; usable directly on a phone or tablet during checks.</p>
+        <div class="download-row"><a class="btn outline" href="maintenance-playbook.html">Open Playbook</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>ZAMMSA ICT Operations Hub &middot; GHSC-PSM / Chemonics</div>
+    <div>Companion hub: <a href="https://vlimstraining.github.io/">eLMIS Knowledge Hub</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
